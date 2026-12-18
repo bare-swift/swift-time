@@ -4,8 +4,18 @@ Copyright (c) 2026 The bare-swift Project Authors.
 This product is licensed under the Apache License, Version 2.0, with LLVM
 exceptions. See LICENSE for details.
 
-This is a native bare-swift package; it is not derived from any upstream
-Rust crate. The civil-date conversion algorithms (`daysFromCivil`,
+The core types are native to bare-swift. Three modules are translations of
+Rust crates, each dual-licensed MIT OR Apache-2.0:
+
+- `ISO8601` translates the ISO 8601 format of the `time` crate
+  (https://github.com/time-rs/time), Copyright (c) Jacob Pratt et al.
+- `ISO8601Duration` translates the duration parser of the `iso8601` crate
+  (https://github.com/badboy/iso8601), Copyright (c) Jan-Erik Rediger et al.
+- `HumanDuration` translates the duration module of the `humantime` crate
+  (https://github.com/chronotope/humantime), Copyright (c) The humantime
+  Developers.
+
+The civil-date conversion algorithms (`daysFromCivil`,
 `civilFromDays`) are derived from Howard Hinnant's "date_algorithms"
 public-domain reference (http://howardhinnant.github.io/date_algorithms.html).
 The Sakamoto weekday-of-date algorithm (used in `RFC1123.serialize`) is

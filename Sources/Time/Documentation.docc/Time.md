@@ -22,8 +22,16 @@ Foundation-free wall-clock time primitives — Sendable.
   `GMT`-suffixed input on parse; serializer always emits canonical form
   with the weekday recomputed from the date.
 
+- ``ISO8601`` — parser and formatter for ISO 8601 dates and times: calendar,
+  ordinal and week dates, basic and extended forms, expanded years, reduced
+  precision and decimal fractions. Ported from the Rust `time` crate.
+- ``ISO8601Duration`` — ISO 8601 durations such as `P1Y2M3DT4H5M6S` and
+  `P26W`. Ported from the Rust `iso8601` crate.
+- ``HumanDuration`` — human-readable durations such as `"1h 30m"`. Ported
+  from the Rust `humantime` crate.
+
 The IANA timezone database, leap seconds, locale-aware formatting, and
-Codable conformance are deliberately out of scope for v0.1.
+Codable conformance are deliberately out of scope.
 
 ```swift
 import Time
@@ -36,6 +44,10 @@ let later = instant + .hours(1)
 // RFC 1123 (HTTP Date / Cookie Expires)
 let httpDate = RFC1123.serialize(Calendar.from(later, offsetSeconds: 0))
 // → "Sun, 10 May 2026 08:30:00 GMT"
+
+// ISO 8601 week date, and a human-readable duration
+let week = try ISO8601.parse("2026-W19-7T07:30:00Z")   // 2026-05-10
+let timeout = try HumanDuration.parse("1h 30m")
 ```
 
 ## Topics
@@ -48,3 +60,12 @@ let httpDate = RFC1123.serialize(Calendar.from(later, offsetSeconds: 0))
 - ``RFC3339``
 - ``RFC1123``
 - ``TimeError``
+
+### ISO 8601
+
+- ``ISO8601``
+- ``ISO8601Duration``
+
+### Human-readable durations
+
+- ``HumanDuration``
