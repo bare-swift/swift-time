@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-18
+
+### Added
+- `ISO8601.parse(_:)` and `ISO8601.format(_:options:)`: ISO 8601 dates and times, ported from the `time` crate's `Iso8601` format (0.3.41). Parses calendar (`2021-01-02`), ordinal (`2021-002`) and week (`2021-W01-6`) dates in extended or basic form, expanded six-digit years, reduced-precision times with a decimal fraction on the last component (`T03.5`), and `Z`, `±hh`, `±hhmm` and `±hh:mm` offsets. `ISO8601.Options` mirrors the crate's `Config`: date kind, separators, six-digit years, time precision and fraction digits, offset precision.
+- `ISO8601Duration`: ISO 8601 durations (`P1Y2M3DT4H5M6.7S`, `P26W`, and the alternative form `P0001-02-03T04:05:06`), ported from the `iso8601` crate (0.6.2). `toDuration()` uses the crate's nominal 365-day year and 30-day month.
+- `HumanDuration.parse(_:)` and `HumanDuration.format(_:)`: human-readable durations such as `"1h 30m"`, ported from the `humantime` crate (2.2.0).
+- `Calendar.isoWeekday`, `ordinalDay`, `isoWeekDate`, `isoWeeksInYear(_:)`, `fromISOWeekDate(...)` and `fromOrdinalDate(...)`.
+- `TimeError` cases for human-readable durations: `invalidCharacter(atOffset:)`, `numberExpected(atOffset:)`, `unknownUnit(_:value:start:end:)`, `numberOverflow` and `empty`. `TimeError` is documented as non-frozen.
+
+Adds RFC-0046 tranches 42B and 42C. The only source-breaking change is the new `TimeError` cases: an exhaustive `switch` over `TimeError` needs the new cases or a `default:`.
+
 ### Changed
 - Minimum toolchain raised to Swift 6.4 (`swift-tools-version: 6.4`), per [RFC-0044](https://github.com/bare-swift/bare-swift/blob/main/rfcs/0044-swift-6.4-toolchain-floor.md). CI now builds and tests on Swift 6.4 on macOS and Linux. No source or API changes.
 
