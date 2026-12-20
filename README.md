@@ -9,7 +9,7 @@ Part of the [bare-swift](https://github.com/bare-swift) ecosystem.
 Add to your `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/bare-swift/swift-time.git", from: "0.2.0")
+.package(url: "https://github.com/bare-swift/swift-time.git", from: "0.2.1")
 ```
 
 Then depend on the `Time` product:

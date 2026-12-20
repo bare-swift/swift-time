@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-20
+
 ### Fixed
 - Links `libm` on Linux. `ISO8601` parsing uses `Double.rounded()` and `truncatingRemainder(dividingBy:)`, which lower to `round`, `rint` and `fmod`; an executable that depended on swift-time without Foundation failed to link with "undefined reference to 'fmod'". Tests passed because the test runner links libm itself.
 
